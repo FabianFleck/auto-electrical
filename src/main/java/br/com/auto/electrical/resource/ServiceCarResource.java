@@ -2,6 +2,7 @@ package br.com.auto.electrical.resource;
 
 import br.com.auto.electrical.model.enumeration.ServiceCarStatusEnum;
 import br.com.auto.electrical.model.request.ServiceCarRequest;
+import br.com.auto.electrical.model.request.StatusUpdateRequest;
 import br.com.auto.electrical.model.response.ServiceCarResponse;
 import br.com.auto.electrical.model.response.ServiceCarSimpleResponse;
 import br.com.auto.electrical.service.ServiceCarService;
@@ -50,5 +51,13 @@ public class ServiceCarResource {
     @Operation(summary = "Get service car by id", description = "Retrieve a service car by id")
     public ResponseEntity<ServiceCarResponse> getById(@PathVariable Long id) {
         return ResponseEntity.ok(service.getById(id));
+    }
+
+    @PatchMapping("/{id}/status")
+    @Operation(summary = "Update service car status", description = "Update the status of an existing service car")
+    public ResponseEntity<ServiceCarResponse> updateStatus(
+            @PathVariable Long id,
+            @RequestBody StatusUpdateRequest request) {
+        return ResponseEntity.ok(service.updateStatus(id, request));
     }
 }

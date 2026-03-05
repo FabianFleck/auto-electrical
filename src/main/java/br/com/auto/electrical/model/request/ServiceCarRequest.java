@@ -1,6 +1,5 @@
 package br.com.auto.electrical.model.request;
 
-import br.com.auto.electrical.model.enumeration.ServiceCarStatusEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 
 import java.math.BigDecimal;
@@ -17,8 +16,6 @@ public record ServiceCarRequest(
         Integer guarantee,
         @Schema(description = "Valor total do serviço", example = "99.90")
         BigDecimal totalValue,
-        @Schema(description = "Status do serviço", example = "OPEN")
-        ServiceCarStatusEnum status,
         @Schema(description = "Produtos do serviço")
         List<ServiceCarProductRequest> products
 ) {

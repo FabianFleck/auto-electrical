@@ -22,7 +22,7 @@ public class ServiceCarEntity {
     private LocalDateTime creationDate;
     private LocalDateTime updateDate;
     @Enumerated(EnumType.STRING)
-    private ServiceCarStatusEnum status;
+    private ServiceCarStatusEnum status = ServiceCarStatusEnum.OPEN;
     @ManyToOne
     @JoinColumn(name = "customer_id", nullable = false)
     private CustomerEntity customer;

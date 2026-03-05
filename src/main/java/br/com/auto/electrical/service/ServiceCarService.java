@@ -8,6 +8,7 @@ import br.com.auto.electrical.model.entity.ProductCarEntity;
 import br.com.auto.electrical.model.entity.ServiceCarEntity;
 import br.com.auto.electrical.model.enumeration.ServiceCarStatusEnum;
 import br.com.auto.electrical.model.request.ServiceCarRequest;
+import br.com.auto.electrical.model.request.StatusUpdateRequest;
 import br.com.auto.electrical.model.response.ServiceCarResponse;
 import br.com.auto.electrical.model.response.ServiceCarSimpleResponse;
 import br.com.auto.electrical.repository.ServiceCarRepository;
@@ -73,5 +74,38 @@ public class ServiceCarService {
     public ServiceCarEntity findById(Long id) {
         return repository.findById(id)
                 .orElseThrow(() -> new UnprocessableEntityException("Serviço não existe com id " + id));
+    }
+
+    public ServiceCarResponse updateStatus(Long id, StatusUpdateRequest request) {
+        ServiceCarEntity serviceCar = repository.findById(id)
+            .orElseThrow(() -> new UnprocessableEntityException("Serviço não encontrado"));
+
+        validateStatusTransition(serviceCar.getStatus(), request.getNewStatus());
+
+        serviceCar.setStatus(request.getNewStatus());
+        serviceCar.setUpdateDate(LocalDateTime.now());
+
+        ServiceCarEntity updatedServiceCar = repository.save(serviceCar);
+        return mapper.toResponse(updatedServiceCar);
+    }
+
+    private void validateStatusTransition(ServiceCarStatusEnum currentStatus, ServiceCarStatusEnum newStatus) {
+        if (currentStatus == newStatus) {
+            return; // Permite manter o mesmo status
+        }
+
+        // Implementa as regras de transição conforme especificação
+        switch (currentStatus) {
+            case OPEN:
+                if (newStatus != ServiceCarStatusEnum.FINISHED && newStatus != ServiceCarStatusEnum.CANCELED) {
+                    throw new UnprocessableEntityException("Transição de status inválida. De OPEN só é permitido para FINISHED ou CANCELED");
+                }
+                break;
+            case FINISHED:
+            case CANCELED:
+                throw new UnprocessableEntityException("Não é permitido alterar o status de um serviço " + currentStatus);
+            default:
+                throw new UnprocessableEntityException("Status atual inválido");
+        }
     }
 }
