@@ -43,7 +43,14 @@ public class CarResource {
 
     @PutMapping("/{id}")
     @Operation(summary = "Update car details", description = "Update existing car details by ID")
-    public ResponseEntity<CarResponse> updateCustomer(@PathVariable Long id, @RequestBody CarRequest request) {
+    public ResponseEntity<CarResponse> updateCar(@PathVariable Long id, @RequestBody CarRequest request) {
         return ResponseEntity.ok(service.updateCar(id, request));
+    }
+
+    @DeleteMapping("/{id}")
+    @Operation(summary = "Delete car", description = "Delete existing car by ID")
+    public ResponseEntity<Void> deleteCar(@PathVariable Long id) {
+        service.deleteCar(id);
+        return ResponseEntity.ok().build();
     }
 }
